@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Mindmap Quản Trị Hiện Đại – 5 Trụ Cột</title>
+
+  <!-- (Tuỳ chọn) Font đẹp hơn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0: #070A12;
+      --bg1: #0B1020;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.66);
+      --muted2: rgba(255,255,255,.45);
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 14px;
+      --ring: 0 0 0 3px rgba(130,170,255,.22);
+      --ok: #35d07f;
+      --warn: #ffd166;
+      --bad: #ff5c7a;
+
+      --accent: #86a8ff;
+      --accent2:#7ef0ff;
+      --accent3:#d28cff;
+
+      --line: rgba(170,200,255,.35);
+
+      --container: 1180px;
+      --gap: 18px;
+    }
+
+    /* Light theme */
+    [data-theme="light"]{
+      --bg0: #f6f8ff;
+      --bg1: #ffffff;
+      --card: rgba(10,30,60,.05);
+      --card2: rgba(10,30,60,.07);
+      --stroke: rgba(10,30,60,.12);
+      --text: rgba(10,18,40,.92);
+      --muted: rgba(10,18,40,.70);
+      --muted2: rgba(10,18,40,.48);
+      --shadow: 0 18px 60px rgba(12,18,40,.12);
+
+      --accent: #3a66ff;
+      --accent2:#00a8c6;
+      --accent3:#8b38ff;
+
+      --line: rgba(58,102,255,.28);
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height: 100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 700px at 15% 10%, rgba(134,168,255,.22), transparent 55%),
+                  radial-gradient(900px 600px at 85% 20%, rgba(126,240,255,.18), transparent 55%),
+                  radial-gradient(1000px 700px at 60% 95%, rgba(210,140,255,.16), transparent 55%),
+                  linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x: hidden;
+    }
+
+    .wrap{
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 28px 18px 42px;
+    }
+
+    header{
+      display:flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero{
+      flex:1;
+      min-width: 260px;
+    }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(134,168,255,.18), rgba(126,240,255,.14));
+      border: 1px solid var(--stroke);
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: .2px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+
+    .title{
+      margin: 0 0 6px;
+      font-size: clamp(28px, 2.6vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      max-width: 72ch;
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    .controls{
+      display:flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      min-width: 320px;
+    }
+
+    .row{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      justify-content:flex-end;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .btn, .chip{
+      appearance: none;
+      border: 1px solid var(--stroke);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,.10);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      user-select: none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: var(--card2); }
+    .btn:focus-visible{ outline:none; box-shadow: var(--ring); }
+
+    .seg{
+      display:flex;
+      border: 1px solid var(--stroke);
+      background: var(--card);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      width: fit-content;
+    }
+    .seg button{
+      border:0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor:pointer;
+      transition: background .15s ease, color .15s ease;
+    }
+    .seg button[aria-pressed="true"]{
+      background: linear-gradient(90deg, rgba(134,168,255,.26), rgba(126,240,255,.18));
+      color: var(--text);
+    }
+    .seg button:focus-visible{ outline:none; box-shadow: var(--ring); }
+
+    .search{
+      width: 100%;
+      position: relative;
+    }
+    .search input{
+      width: 100%;
+      padding: 12px 12px 12px 40px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      outline: none;
+      transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .search input::placeholder{ color: var(--muted2); font-weight: 600; }
+    .search input:focus{ box-shadow: var(--ring); background: var(--card2); }
+    .search svg{
+      position: absolute;
+      left: 13px; top: 50%;
+      transform: translateY(-50%);
+      opacity: .75;
+    }
+
+    .panel{
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Mindmap area */
+    .mindmap{
+      position: relative;
+      padding: 18px;
+    }
+
+    .grid{
+      position: relative;
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: minmax(88px, auto);
+      gap: var(--gap);
+      z-index: 2;
+    }
+
+    .node{
+      border: 1px solid var(--stroke);
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px 14px 12px;
+      box-shadow: 0 14px 48px rgba(0,0,0,.18);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .node::before{
+      content:"";
+      position:absolute;
+      inset: -1px -1px auto auto;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle at 30% 30%, rgba(134,168,255,.35), transparent 65%),
+                  radial-gradient(circle at 70% 50%, rgba(126,240,255,.22), transparent 60%);
+      transform: translate(30%, -30%);
+      opacity: .8;
+      pointer-events: none;
+    }
+
+    .node.center::before{
+      background: radial-gradient(circle at 30% 30%, rgba(210,140,255,.32), transparent 62%),
+                  radial-gradient(circle at 70% 45%, rgba(134,168,255,.28), transparent 62%);
+      opacity: .9;
+    }
+
+    .nodeHeader{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .nodeTitle{
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .nodeKicker{
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 11.5px;
+      letter-spacing: .25px;
+      white-space: nowrap;
+    }
+
+    .center .nodeTitle{
+      font-size: 18px;
+    }
+
+    .pillRow{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 0;
+    }
+    .pill{
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px dashed var(--stroke);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    details{
+      border-top: 1px solid rgba(255,255,255,.08);
+      margin-top: 10px;
+      padding-top: 10px;
+    }
+    [data-theme="light"] details{ border-top-color: rgba(10,30,60,.10); }
+
+    summary{
+      cursor: pointer;
+      list-style: none;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13px;
+    }
+    summary::-webkit-details-marker{ display:none; }
+
+    .chev{
+      width: 18px; height: 18px;
+      transition: transform .15s ease;
+      opacity: .8;
+      flex: 0 0 auto;
+    }
+    details[open] .chev{ transform: rotate(180deg); }
+
+    .content{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13.2px;
+      line-height: 1.6;
+    }
+    .content ul{
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+    .content li{ margin: 6px 0; }
+
+    .tagline{
+      margin: 10px 0 0;
+      color: var(--muted2);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    /* Layout positions (12-col grid) */
+    .pos-center{ grid-column: 4 / span 6; grid-row: 2; }
+    .pos-a{ grid-column: 1 / span 4; grid-row: 1; }
+    .pos-b{ grid-column: 9 / span 4; grid-row: 1; }
+    .pos-c{ grid-column: 1 / span 4; grid-row: 3; }
+    .pos-d{ grid-column: 9 / span 4; grid-row: 3; }
+    .pos-e{ grid-column: 4 / span 6; grid-row: 4; }
+
+    /* Lines overlay */
+    .lines{
+      position:absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .lines svg{
+      width: 100%;
+      height: 100%;
+      display:block;
+    }
+
+    /* List mode */
+    .list{
+      display:none;
+      padding: 18px;
+    }
+    .listGrid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: var(--gap);
+    }
+
+    /* Footer */
+    footer{
+      margin-top: 14px;
+      color: var(--muted2);
+      font-size: 12.5px;
+      line-height: 1.6;
+      display:flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 0 2px;
+    }
+    footer b{ color: var(--muted); }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      header{ flex-direction: column; }
+      .controls{ min-width: 0; width: 100%; align-items: flex-start; }
+      .row{ justify-content: flex-start; }
+
+      .pos-center{ grid-column: 1 / -1; grid-row: 1; }
+      .pos-a{ grid-column: 1 / -1; grid-row: 2; }
+      .pos-b{ grid-column: 1 / -1; grid-row: 3; }
+      .pos-c{ grid-column: 1 / -1; grid-row: 4; }
+      .pos-d{ grid-column: 1 / -1; grid-row: 5; }
+      .pos-e{ grid-column: 1 / -1; grid-row: 6; }
+      .lines{ display:none; } /* nhỏ quá thì bỏ đường nối cho gọn */
+
+      .listGrid{ grid-template-columns: 1fr; }
+    }
+
+    /* Small nice highlight for matches */
+    mark{
+      background: rgba(255, 209, 102, .28);
+      color: inherit;
+      padding: 0 .2em;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 209, 102, .25);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="hero">
+        <div class="kicker">
+          <span>⚡</span>
+          <span>Mindmap tương tác • Dark mode • Tìm kiếm • Accordion</span>
+        </div>
+        <h1 class="title">5 Trụ Cột Quản Trị Hiện Đại</h1>
+        <p class="subtitle">
+          Một sơ đồ “dễ học – dễ nhớ – dễ áp dụng”: mỗi trụ cột gồm <b>mục tiêu</b>, <b>thực hành</b>, <b>rủi ro</b> và <b>ví dụ</b>.
+          Nội dung được viết theo hướng quản trị/điều hành hiện đại (khác hoàn toàn so với trang mẫu bạn đưa).
+        </p>
+      </div>
+
+      <div class="controls">
+        <div class="row">
+          <div class="seg" role="group" aria-label="Chế độ hiển thị">
+            <button id="btnMind" aria-pressed="true" title="Xem dạng mindmap">Mindmap</button>
+            <button id="btnList" aria-pressed="false" title="Xem dạng danh sách">List</button>
+          </div>
+
+          <button class="btn" id="btnTheme" title="Đổi giao diện sáng/tối">🌓 Đổi giao diện</button>
+          <button class="btn" id="btnExpand" title="Mở/đóng toàn bộ nội dung">📌 Mở tất cả</button>
+        </div>
+
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2" opacity=".9"/>
+            <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+          </svg>
+          <input id="q" type="text" placeholder="Tìm nhanh: KPI, minh bạch, chiến lược, OKR, quy trình..." autocomplete="off" />
+        </div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <!-- MINDMAP MODE -->
+      <div class="mindmap" id="mindmap">
+        <div class="lines" aria-hidden="true">
+          <svg id="svgLines"></svg>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+
+      <!-- LIST MODE -->
+      <div class="list" id="list">
+        <div class="listGrid" id="listGrid"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Gợi ý học nhanh: đọc <b>mục tiêu</b> → nhớ <b>3 thực hành</b> → tránh <b>rủi ro</b> → áp dụng <b>1 ví dụ</b>.</div>
+      <div><b>Tip:</b> bạn có thể thay dữ liệu trong mảng <code>DATA</code> để làm phiên bản cho lớp/nhóm.</div>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {
+      center: {
+        title: "Bản đồ Quản Trị",
+        kicker: "Tư duy hệ thống để vận hành đội nhóm/doanh nghiệp ổn định và tăng trưởng.",
+        badges: ["Framework", "Practical", "1 trang là đủ"],
+        pills: ["Mục tiêu rõ", "Đo lường đúng", "Ra quyết định nhanh", "Thực thi kỷ luật", "Cải tiến liên tục"],
+        details: [
+          {
+            title: "Cách dùng trong thực tế (3 bước)",
+            body: [
+              "Chọn 1 trụ cột yếu nhất hiện tại (ví dụ: thiếu KPI hoặc quy trình rối).",
+              "Làm 1 thử nghiệm nhỏ 2–4 tuần (pilot), đo kết quả rồi nhân rộng.",
+              "Mỗi tháng review: thứ gì giữ, thứ gì bỏ, thứ gì tối ưu."
+            ]
+          }
+        ],
+        note: "Mục tiêu của sơ đồ này là giúp bạn có “khung” để thảo luận, không phải để học thuộc."
+      },
+      nodes: [
+        {
+          id: "A",
+          pos: "pos-a",
+          title: "1) Tầm nhìn & Chiến lược",
+          kicker: "Đi đúng hướng trước khi chạy nhanh.",
+          badge: { text: "North Star", tone: "ok" },
+          sections: {
+            objective: [
+              "Xác định “vì sao tồn tại” + ưu tiên 6–12 tháng.",
+              "Biến mục tiêu lớn thành 3–5 ưu tiên có thể đo."
+            ],
+            practice: [
+              "Dùng OKR/KPI cấp cao: 1 mục tiêu – vài kết quả then chốt.",
+              "Lập chiến lược theo nguyên tắc: làm ít nhưng đúng (focus).",
+              "Truyền thông chiến lược lặp lại: họp tuần/tháng, dashboard."
+            ],
+            risk: [
+              "Mục tiêu mơ hồ → đội ngũ làm nhiều nhưng không ra kết quả.",
+              "Đổi hướng liên tục → mất niềm tin và lãng phí nguồn lực."
+            ],
+            example: [
+              "Startup: ưu tiên giữ chân khách hàng (retention) trước khi mở rộng quảng cáo.",
+              "CLB/nhóm học: chọn 1 chủ đề trọng tâm/tháng, có tiêu chí hoàn thành."
+            ]
+          }
+        },
+        {
+          id: "B",
+          pos: "pos-b",
+          title: "2) Minh bạch & Trách nhiệm",
+          kicker: "Rõ việc – rõ người – rõ tiêu chuẩn – rõ hạn.",
+          badge: { text: "Ownership", tone: "ok" },
+          sections: {
+            objective: [
+              "Giảm ‘mơ hồ’ trong phối hợp: ai làm gì, khi nào xong, chất lượng ra sao.",
+              "Tăng trách nhiệm cá nhân mà không tạo áp lực độc hại."
+            ],
+            practice: [
+              "RACI/DRI: mỗi việc có 1 người chịu trách nhiệm cuối (Owner).",
+              "Definition of Done: tiêu chí xong việc viết rõ từ đầu.",
+              "Công khai tiến độ: kanban/trello/notion + review định kỳ."
+            ],
+            risk: [
+              "Chỉ ‘đổ lỗi’ mà không sửa hệ thống → văn hoá sợ sai.",
+              "Quá nhiều biểu mẫu/giám sát → chậm và phản tác dụng."
+            ],
+            example: [
+              "Dự án nhóm: 1 bảng việc chung, deadline rõ, mỗi task có owner.",
+              "Doanh nghiệp: dashboard tuần cho 5 chỉ số cốt lõi (north-star metrics)."
+            ]
+          }
+        },
+        {
+          id: "C",
+          pos: "pos-c",
+          title: "3) Dữ liệu & Đo lường",
+          kicker: "Không đo thì không quản.",
+          badge: { text: "Metrics", tone: "warn" },
+          sections: {
+            objective: [
+              "Ra quyết định dựa trên tín hiệu thật (data), không theo cảm tính.",
+              "Nhìn sớm vấn đề: chất lượng, chi phí, thời gian, trải nghiệm."
+            ],
+            practice: [
+              "Chọn 5–9 chỉ số: ít nhưng ‘đúng’ (leading + lagging).",
+              "Tạo nhịp review: ngày/tuần/tháng tùy hệ thống.",
+              "Chuẩn hoá dữ liệu: 1 nguồn sự thật (single source of truth)."
+            ],
+            risk: [
+              "Đo quá nhiều → ‘chìm’ trong số liệu, không hành động.",
+              "Chọn sai chỉ số → tối ưu nhầm (Goodhart’s law)."
+            ],
+            example: [
+              "Bán hàng: theo dõi tỉ lệ chuyển đổi theo từng kênh + lý do mất deal.",
+              "Học tập: theo dõi số giờ học + số bài hoàn thành (không chỉ điểm)."
+            ]
+          }
+        },
+        {
+          id: "D",
+          pos: "pos-d",
+          title: "4) Quy trình & Chuẩn hoá",
+          kicker: "Biến ‘làm giỏi’ thành ‘làm đúng’ lặp lại.",
+          badge: { text: "Process", tone: "warn" },
+          sections: {
+            objective: [
+              "Giảm phụ thuộc vào ‘người giỏi duy nhất’ (single point of failure).",
+              "Tăng chất lượng và tốc độ nhờ chuẩn hoá các bước quan trọng."
+            ],
+            practice: [
+              "SOP/Checklist cho việc lặp lại (onboarding, bàn giao, kiểm tra).",
+              "Thiết kế luồng: input → xử lý → output, có điểm kiểm soát chất lượng.",
+              "Tự động hoá phần nhàm chán: template, tool, script đơn giản."
+            ],
+            risk: [
+              "Quy trình quá cứng → bóp nghẹt sáng tạo.",
+              "Viết SOP xong rồi… bỏ đó → quy trình ‘chết’."
+            ],
+            example: [
+              "CSKH: kịch bản xử lý khiếu nại + thời gian phản hồi chuẩn.",
+              "Nhóm học: checklist nộp bài/format tài liệu thống nhất."
+            ]
+          }
+        },
+        {
+          id: "E",
+          pos: "pos-e",
+          title: "5) Trao quyền & Cải tiến liên tục",
+          kicker: "Tăng tốc bằng học nhanh – sửa nhanh – làm tốt dần.",
+          badge: { text: "Kaizen", tone: "bad" },
+          sections: {
+            objective: [
+              "Đẩy quyết định xuống gần nơi có thông tin nhất.",
+              "Tạo vòng lặp cải tiến: thử nghiệm → đo → rút kinh nghiệm."
+            ],
+            practice: [
+              "Họp retro ngắn: 3 câu hỏi (giữ gì, bỏ gì, thử gì).",
+              "Cơ chế trao quyền: phạm vi + ngưỡng rủi ro + cách báo cáo.",
+              "Ghi nhận cải tiến: thưởng theo tác động, không theo ‘ý tưởng hay’."
+            ],
+            risk: [
+              "Trao quyền nhưng không hỗ trợ → ‘ném’ việc cho đội ngũ.",
+              "Cải tiến không đo → thay đổi nhiều nhưng không biết có tốt hơn."
+            ],
+            example: [
+              "Dev team: thử A/B nhỏ cho 1 tính năng trong 2 tuần.",
+              "Nhóm sự kiện: sau mỗi sự kiện ghi lại bài học + cập nhật checklist."
+            ]
+          }
+        }
+      ]
+    };
+
+    const el = (sel, root=document) => root.querySelector(sel);
+    const els = (sel, root=document) => [...root.querySelectorAll(sel)];
+
+    const grid = el("#grid");
+    const listGrid = el("#listGrid");
+    const svg = el("#svgLines");
+
+    const btnMind = el("#btnMind");
+    const btnList = el("#btnList");
+    const btnTheme = el("#btnTheme");
+    const btnExpand = el("#btnExpand");
+    const q = el("#q");
+
+    const mindmap = el("#mindmap");
+    const list = el("#list");
+
+    let isAllOpen = false;
+
+    function toneColor(tone){
+      if(tone === "ok") return "var(--ok)";
+      if(tone === "warn") return "var(--warn)";
+      return "var(--bad)";
+    }
+
+    function escapeHtml(s){
+      return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function highlight(text, query){
+      if(!query) return escapeHtml(text);
+      const safe = escapeHtml(text);
+      const re = new RegExp("(" + query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+      return safe.replace(re, "<mark>$1</mark>");
+    }
+
+    function buildCenter(){
+      const c = DATA.center;
+      return `
+        <article class="node center pos-center" data-node="CENTER">
+          <div class="nodeHeader">
+            <div>
+              <h2 class="nodeTitle">${escapeHtml(c.title)}</h2>
+              <div class="nodeKicker">${escapeHtml(c.kicker)}</div>
+            </div>
+            <div class="badge" title="Tóm tắt">
+              ✦ ${escapeHtml(c.badges[0])}
+            </div>
+          </div>
+
+          <div class="pillRow">
+            ${c.pills.map(p => `<span class="pill">${escapeHtml(p)}</span>`).join("")}
+          </div>
+
+          ${c.details.map(d => `
+            <details>
+              <summary>
+                <span>${escapeHtml(d.title)}</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </summary>
+              <div class="content">
+                <ul>${d.body.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+              </div>
+            </details>
+          `).join("")}
+
+          <p class="tagline">${escapeHtml(c.note)}</p>
+        </article>
+      `;
+    }
+
+    function buildNode(n, query=""){
+      const badgeColor = toneColor(n.badge.tone);
+
+      const obj = n.sections.objective;
+      const prc = n.sections.practice;
+      const rsk = n.sections.risk;
+      const ex  = n.sections.example;
+
+      return `
+        <article class="node ${escapeHtml(n.pos)}" data-node="${escapeHtml(n.id)}">
+          <div class="nodeHeader">
+            <div>
+              <h3 class="nodeTitle">${highlight(n.title, query)}</h3>
+              <div class="nodeKicker">${highlight(n.kicker, query)}</div>
+            </div>
+            <div class="badge" style="border-color: rgba(255,255,255,.18);">
+              <span style="display:inline-block;width:8px;height:8px;border-radius:999px;background:${badgeColor};box-shadow:0 0 0 3px rgba(255,255,255,.06)"></span>
+              ${escapeHtml(n.badge.text)}
+            </div>
+          </div>
+
+          <details>
+            <summary>
+              <span>🎯 Mục tiêu</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="content">
+              <ul>${obj.map(x => `<li>${highlight(x, query)}</li>`).join("")}</ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>🛠️ Thực hành</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="content">
+              <ul>${prc.map(x => `<li>${highlight(x, query)}</li>`).join("")}</ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>⚠️ Rủi ro</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="content">
+              <ul>${rsk.map(x => `<li>${highlight(x, query)}</li>`).join("")}</ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>✅ Ví dụ</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="content">
+              <ul>${ex.map(x => `<li>${highlight(x, query)}</li>`).join("")}</ul>
+            </div>
+          </details>
+        </article>
+      `;
+    }
+
+    function render(query=""){
+      // mindmap
+      grid.innerHTML = buildCenter() + DATA.nodes.map(n => buildNode(n, query)).join("");
+
+      // list
+      listGrid.innerHTML = DATA.nodes.map(n => `
+        <div class="node">
+          <div class="nodeHeader">
+            <div>
+              <h3 class="nodeTitle">${highlight(n.title, query)}</h3>
+              <div class="nodeKicker">${highlight(n.kicker, query)}</div>
+            </div>
+            <div class="badge">
+              ${escapeHtml(n.badge.text)}
+            </div>
+          </div>
+
+          <details>
+            <summary>
+              <span>🎯 Mục tiêu</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="content"><ul>${n.sections.objective.map(x => `<li>${highlight(x, query)}</li>`).join("")}</ul></div>
+          </details>
+
+          <details>
+            <summary>
+              <span>🛠️ Thực hành</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="content"><ul>${n.sections.practice.map(x => `<li>${highlight(x, query)}</li>`).join("")}</ul></div>
+          </details>
+
+          <details>
+            <summary>
+              <span>⚠️ Rủi ro</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="content"><ul>${n.sections.risk.map(x => `<li>${highlight(x, query)}</li>`).join("")}</ul></div>
+          </details>
+
+          <details>
+            <summary>
+              <span>✅ Ví dụ</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="content"><ul>${n.sections.example.map(x => `<li>${highlight(x, query)}</li>`).join("")}</ul></div>
+          </details>
+        </div>
+      `).join("");
+
+      if(isAllOpen) setAllDetails(true);
+      requestAnimationFrame(drawLines);
+    }
+
+    function setAllDetails(open){
+      els("details").forEach(d => d.open = open);
+    }
+
+    function setMode(mode){
+      const isMind = mode === "mind";
+      btnMind.setAttribute("aria-pressed", String(isMind));
+      btnList.setAttribute("aria-pressed", String(!isMind));
+      mindmap.style.display = isMind ? "block" : "none";
+      list.style.display = isMind ? "none" : "block";
+      requestAnimationFrame(drawLines);
+    }
+
+    function getTheme(){
+      return document.documentElement.getAttribute("data-theme") || "dark";
+    }
+    function setTheme(next){
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    }
+    function initTheme(){
+      const saved = localStorage.getItem("theme");
+      if(saved) setTheme(saved);
+      else {
+        const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        setTheme(prefersLight ? "light" : "dark");
+      }
+    }
+
+    function drawLines(){
+      // Ẩn nếu đang ở list mode hoặc responsive nhỏ
+      if(mindmap.style.display === "none") { svg.innerHTML = ""; return; }
+      if(window.matchMedia("(max-width: 980px)").matches){ svg.innerHTML = ""; return; }
+
+      const center = el('[data-node="CENTER"]');
+      if(!center) return;
+
+      const cRect = center.getBoundingClientRect();
+      const hostRect = mindmap.getBoundingClientRect();
+
+      const cx = (cRect.left + cRect.right)/2 - hostRect.left;
+      const cy = (cRect.top + cRect.bottom)/2 - hostRect.top;
+
+      const nodes = DATA.nodes.map(n => el(`[data-node="${n.id}"]`)).filter(Boolean);
+
+      // Setup svg viewBox to match container px
+      const w = mindmap.clientWidth;
+      const h = mindmap.clientHeight;
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svg.setAttribute("preserveAspectRatio", "none");
+
+      const theme = getTheme();
+      const stroke = theme === "light" ? "rgba(58,102,255,.30)" : "rgba(170,200,255,.32)";
+      const glow = theme === "light" ? "rgba(58,102,255,.18)" : "rgba(126,240,255,.18)";
+
+      svg.innerHTML = `
+        <defs>
+          <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+      `;
+
+      nodes.forEach(node => {
+        const r = node.getBoundingClientRect();
+        const nx = (r.left + r.right)/2 - hostRect.left;
+        const ny = (r.top + r.bottom)/2 - hostRect.top;
+
+        // curved path
+        const dx = nx - cx;
+        const dy = ny - cy;
+        const c1x = cx + dx * 0.35;
+        const c1y = cy + dy * 0.10;
+        const c2x = cx + dx * 0.65;
+        const c2y = cy + dy * 0.90;
+
+        const path = `M ${cx} ${cy} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${nx} ${ny}`;
+
+        svg.insertAdjacentHTML("beforeend", `
+          <path d="${path}" stroke="${glow}" stroke-width="7" fill="none" opacity="0.35" filter="url(#softGlow)"/>
+          <path d="${path}" stroke="${stroke}" stroke-width="2.2" fill="none" opacity="0.95"/>
+          <circle cx="${nx}" cy="${ny}" r="4.2" fill="${stroke}" opacity="0.9"/>
+        `);
+      });
+    }
+
+    // Events
+    btnMind.addEventListener("click", () => setMode("mind"));
+    btnList.addEventListener("click", () => setMode("list"));
+
+    btnTheme.addEventListener("click", () => {
+      const next = getTheme() === "light" ? "dark" : "light";
+      setTheme(next);
+      requestAnimationFrame(drawLines);
+    });
+
+    btnExpand.addEventListener("click", () => {
+      isAllOpen = !isAllOpen;
+      setAllDetails(isAllOpen);
+      btnExpand.textContent = isAllOpen ? "📌 Đóng tất cả" : "📌 Mở tất cả";
+    });
+
+    q.addEventListener("input", () => {
+      const query = q.value.trim();
+      render(query);
+    });
+
+    window.addEventListener("resize", () => requestAnimationFrame(drawLines));
+
+    // Init
+    initTheme();
+    render("");
+    setMode("mind");
+  </script>
+</body>
+</html>
